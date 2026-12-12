@@ -1,4 +1,4 @@
-# cpf.py
+# ex_01_cpf
 
 import re
 from random import randint

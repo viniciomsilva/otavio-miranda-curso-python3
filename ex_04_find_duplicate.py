@@ -1,4 +1,4 @@
-# ex_find)duplicate.py
+# ex_find_duplicate
 
 # Exercício
 # Crie uma função que encontra o primeiro duplicado considerando o segundo

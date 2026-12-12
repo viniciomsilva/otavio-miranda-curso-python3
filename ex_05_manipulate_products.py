@@ -1,4 +1,4 @@
-# ex_manipulate_products.py
+# ex_05_manipulate_products
 
 # Aumente os preços dos produtos a seguir em 10%.
 # Gere novos produtos por deep copy.

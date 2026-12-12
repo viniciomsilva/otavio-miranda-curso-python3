@@ -1,4 +1,4 @@
-# ex_07_single_decorator.py
+# ex_07_single_decorator
 
 
 def _is_str(s):

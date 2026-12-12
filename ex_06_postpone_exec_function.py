@@ -1,4 +1,4 @@
-# ex_postpone_exec_function.py
+# ex_06_postpone_exec_function
 
 
 def sum_two_numbers(x, y):

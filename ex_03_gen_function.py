@@ -1,4 +1,4 @@
-# test.py
+# ex_03_gen_function
 
 
 def create_generator(limit=0, start=0):
