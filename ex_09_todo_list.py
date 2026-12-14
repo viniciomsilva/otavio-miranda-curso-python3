@@ -1,0 +1,96 @@
+# ex_09_todo_list
+
+
+from utils import clean_terminal, clean_usr_input, is_empty
+
+
+@clean_usr_input
+def _read_usr_input(prompt):
+    return input(prompt)
+
+
+def _pause():
+    _read_usr_input("  Pressione qualquer tecla para continuar...")
+
+
+def _print_todo_list(todo_list):
+    print("  Lista de Tarefas \n")
+
+    if not todo_list:
+        print("  Não há tarefas na lista \n")
+    else:
+        for task in todo_list:
+            print(f"\t- {task}")
+
+    print("\n ", "-" * 4, "\n")
+
+
+def _print_menu_options():
+    print(f"  {'Adicionar':15} [add]")
+    print(f"  {'Remover':15} [rem]")
+    print(f"  {'Desfazer':15} [undo]")
+    print(f"  {'Refazer':15} [redo]")
+    print(f"  {'Sair':15} [ext] \n")
+
+
+def _add_new_task(new_task, target_list):
+    if not is_empty(new_task):
+        target_list.append(new_task)
+
+
+def _remove_last_task(targe_list, backup_list):
+    if not is_empty(targe_list):
+        removed_task = targe_list.pop()
+
+        _add_new_task(removed_task, backup_list)
+
+
+def main():
+    try:
+        todo_list = []
+        removed_tasks = []
+
+        undo = lambda: None
+        redo = lambda: None
+
+        while True:
+            clean_terminal()
+            _print_todo_list(todo_list)
+            _print_menu_options()
+
+            cmd = _read_usr_input("> Digite um comando: ").lower()
+
+            match cmd:
+                case "add":
+                    undo = lambda: _remove_last_task(todo_list, removed_tasks)
+                    redo = lambda: _remove_last_task(removed_tasks, todo_list)
+
+                    new_task = _read_usr_input("> Digite a nova tarefa: ")
+
+                    _add_new_task(new_task, todo_list)
+
+                case "rem":
+                    undo = lambda: _remove_last_task(removed_tasks, todo_list)
+                    redo = lambda: _remove_last_task(todo_list, removed_tasks)
+
+                    _remove_last_task(todo_list, removed_tasks)
+
+                case "undo":
+                    undo()
+
+                case "redo":
+                    redo()
+
+                case "ext":
+                    break
+
+                case _:
+                    print("  Comando inválido. Tente novamente!")
+                    _pause()
+
+    except KeyboardInterrupt:
+        print("Saindo do programa agora...")
+
+
+if __name__ == "__main__":
+    main()
