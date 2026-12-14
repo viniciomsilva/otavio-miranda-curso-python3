@@ -1,7 +1,15 @@
 # ex_09_todo_list
 
 
-from utils import clean_terminal, clean_usr_input, is_empty
+from utils import (
+    clean_terminal,
+    clean_usr_input,
+    is_empty,
+    read_json_file,
+    write_json_file,
+)
+
+TODO_LIST_FILENAME = "todo_list.json"
 
 
 @clean_usr_input
@@ -17,10 +25,10 @@ def _print_todo_list(todo_list):
     print("  Lista de Tarefas \n")
 
     if not todo_list:
-        print("  Não há tarefas na lista \n")
+        print("  Não há tarefas na lista")
     else:
         for task in todo_list:
-            print(f"\t- {task}")
+            print(f"  - {task}")
 
     print("\n ", "-" * 4, "\n")
 
@@ -45,9 +53,23 @@ def _remove_last_task(targe_list, backup_list):
         _add_new_task(removed_task, backup_list)
 
 
+def _load_todo_list():
+    try:
+        fp_data = read_json_file(TODO_LIST_FILENAME)
+
+        return fp_data
+
+    except FileNotFoundError:
+        return []
+
+
+def _save_todo_list(todo_list):
+    write_json_file(todo_list, TODO_LIST_FILENAME)
+
+
 def main():
     try:
-        todo_list = []
+        todo_list = _load_todo_list()
         removed_tasks = []
 
         undo = lambda: None
@@ -82,6 +104,7 @@ def main():
                     redo()
 
                 case "ext":
+                    _save_todo_list(todo_list)
                     break
 
                 case _:
@@ -89,7 +112,7 @@ def main():
                     _pause()
 
     except KeyboardInterrupt:
-        print("Saindo do programa agora...")
+        print("  O programa foi interrompido...")
 
 
 if __name__ == "__main__":
