@@ -46,9 +46,9 @@ def _add_new_task(new_task, target_list):
         target_list.append(new_task)
 
 
-def _remove_last_task(targe_list, backup_list):
-    if not is_empty(targe_list):
-        removed_task = targe_list.pop()
+def _remove_last_task(target_list, backup_list):
+    if not is_empty(target_list):
+        removed_task = target_list.pop()
 
         _add_new_task(removed_task, backup_list)
 
