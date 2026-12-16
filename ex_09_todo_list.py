@@ -54,13 +54,9 @@ def _remove_last_task(target_list, backup_list):
 
 
 def _load_todo_list():
-    try:
-        fp_data = read_json_file(TODO_LIST_FILENAME)
+    data = read_json_file(TODO_LIST_FILENAME)
 
-        return fp_data
-
-    except FileNotFoundError:
-        return []
+    return data if data != None else []
 
 
 def _save_todo_list(todo_list):
