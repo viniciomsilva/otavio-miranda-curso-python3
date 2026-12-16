@@ -35,7 +35,7 @@ def _gen_test_products():
     ]
 
 
-def _salve_products(products):
+def _save_products(products):
     p_dicts = [vars(p) for p in products]
 
     write_json_file(p_dicts, _PRODUCTS_FILENAME)
