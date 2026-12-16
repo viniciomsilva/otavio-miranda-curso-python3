@@ -16,12 +16,16 @@ def write_json_file(obj, filename):
 
 
 def read_json_file(filename):
-    fp_data = None
+    try:
+        data = None
 
-    with open(_DATA_PATH / filename, mode="r", encoding="utf-8") as file:
-        fp_data = json.load(file)
+        with open(_DATA_PATH / filename, mode="r", encoding="utf-8") as file:
+            data = json.load(file)
 
-    return fp_data
+        return data
+
+    except FileNotFoundError:
+        return None
 
 
 if __name__ == "__main__":
